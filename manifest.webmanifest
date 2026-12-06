@@ -1,0 +1,15 @@
+{
+  "name": "Español 100",
+  "short_name": "Español 100",
+  "description": "하루 한 과, 100일 동안 스페인어 기초 완성",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

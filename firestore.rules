@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Two learners only: progress/donghae and progress/seolha.
+    match /progress/{who} {
+      allow read: if who in ['donghae', 'seolha'];
+      allow write: if who in ['donghae', 'seolha']
+        && request.resource.data.keys().hasOnly(['epoch', 'done', 'ev', 'weak'])
+        && request.resource.data.epoch is number
+        && request.resource.data.done is map
+        && request.resource.data.ev is map
+        && request.resource.data.weak is map
+        && request.resource.data.ev.size() < 3000
+        && request.resource.data.weak.size() < 3000;
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
